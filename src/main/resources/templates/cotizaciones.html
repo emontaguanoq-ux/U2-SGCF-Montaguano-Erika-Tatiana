@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGCF - Gestión de Cotizaciones</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f6f9;
+        }
+
+        h1 {
+            color: #17365d;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #17365d;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Sistema de Gestión de Cotizaciones</h1>
+<h2>Listado de cotizaciones</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Número</th>
+        <th>Cliente</th>
+        <th>Descripción</th>
+        <th>Fecha solicitud</th>
+        <th>Fecha validez</th>
+        <th>Subtotal</th>
+        <th>IVA</th>
+        <th>Total</th>
+        <th>Estado</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="c : ${cotizaciones}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.numero}"></td>
+        <td th:text="${c.cliente}"></td>
+        <td th:text="${c.descripcion}"></td>
+        <td th:text="${c.fechaSolicitud}"></td>
+        <td th:text="${c.fechaValidez}"></td>
+        <td th:text="${c.subtotal}"></td>
+        <td th:text="${c.iva}"></td>
+        <td th:text="${c.total}"></td>
+        <td th:text="${c.estado}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
